@@ -1,4 +1,4 @@
-// Domain/Plan/RenameItemSource.swift
+// FolderOrganizer/Domain/Plan/RenameItemSource.swift
 //
 // RenameItem の名前がどこから来たかを表す
 //

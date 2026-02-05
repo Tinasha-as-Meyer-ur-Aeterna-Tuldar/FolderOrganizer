@@ -34,9 +34,22 @@
 		54F62DC52EF902C700D14F92 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5403BFBA2F32D69F00993D1A /* Exceptions for "FolderOrganizer" folder in "FolderOrganizer" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/__ContentView.swift,
+			);
+			target = 5488C3332EDDCB750084590A /* FolderOrganizer */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5488C3362EDDCB750084590A /* FolderOrganizer */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5403BFBA2F32D69F00993D1A /* Exceptions for "FolderOrganizer" folder in "FolderOrganizer" target */,
+			);
 			path = FolderOrganizer;
 			sourceTree = "<group>";
 		};

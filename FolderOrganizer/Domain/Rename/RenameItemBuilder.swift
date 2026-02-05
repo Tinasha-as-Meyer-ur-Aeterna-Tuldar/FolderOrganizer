@@ -1,20 +1,16 @@
-// FolderOrganizer/Domain/Rename/RenameItemBuilder.swift
+// Domain/Rename/RenameItemBuilder.swift
 //
-// URL から RenameItem を生成し、表示用に「正規化名」も返す Builder
-// ・Domain の RenameItem は「original / editedName / finalName」設計なので、
-//   正規化名は RenameItem に保持せず（旧設計へ戻らない）、Built に同梱する。
-// ・RenamePlan / Diff / Apply には関与しない
+// URL から RenameItem を生成する Builder
+// - original / normalized をここで確定させる
+// - Domain（RenameItem）は「完成形」だけを受け取る
 //
 
 import Foundation
 
 final class RenameItemBuilder {
 
-    // MARK: - Result Model
+    // MARK: - Result Model（Browse / Preview 用）
 
-    /// Browse/Preview 用の最小コンテナ
-    /// - item: Domain の RenameItem（最新定義そのまま）
-    /// - normalizedName: 表示用の正規化名（Domain には保持しない）
     struct Built: Identifiable, Hashable {
         let id: UUID
         let item: RenameItem
@@ -30,21 +26,23 @@ final class RenameItemBuilder {
     // MARK: - Public
 
     func build(from url: URL) -> Built? {
+
         let originalName = url.lastPathComponent
         guard !originalName.isEmpty else {
             return nil
         }
 
-        // 正規化（表示用）
+        // ===== 正規化 =====
         let normalizedResult = NameNormalizer.normalize(originalName)
         let normalizedName = normalizedResult.normalized
 
-        // issue 検出（正規化済み文字列に対して行う）
+        // ===== issue 検出（正規化後文字列に対して行う）=====
         let issues = TextClassifier.detectIssues(from: normalizedName)
 
-        // Domain モデル生成（最新定義に合わせる）
+        // ===== Domain モデル生成（v0.3 最終形）=====
         let item = RenameItem(
             original: originalName,
+            normalized: normalizedName,
             editedName: nil,
             source: .auto,
             issues: issues
