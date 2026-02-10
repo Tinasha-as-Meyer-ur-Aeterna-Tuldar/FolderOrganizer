@@ -78,7 +78,7 @@ struct EditModeOverlayView: View {
                             onCommit: { onCommit(viewModel.makeResult()) },
                             onCancel: { onCancel() }
                         )
-                        .frame(minHeight: 120, maxHeight: min(240, geo.size.height * 0.35))
+                        .frame(maxWidth: .infinity)
                         .background(
                             RoundedRectangle(cornerRadius: 10)
                                 .fill(Color(NSColor.textBackgroundColor))
@@ -227,7 +227,12 @@ private struct EditingTextView: NSViewRepresentable {
         textView.onCommit = onCommit
         textView.onCancel = onCancel
 
+        // 🔥 ここを return より前に
+        textView.translatesAutoresizingMaskIntoConstraints = true
+        textView.autoresizingMask = [.width, .height]
+        
         scrollView.documentView = textView
+        
         return scrollView
     }
 
