@@ -11,13 +11,16 @@ import Foundation
 final class EditModeViewModel: ObservableObject {
 
     // MARK: - Input
+
     let originalName: String
     let normalizedName: String
 
     // MARK: - State
+
     @Published var editingText: String
 
     // MARK: - Init
+
     init(
         originalName: String,
         normalizedName: String,
@@ -49,6 +52,7 @@ final class EditModeViewModel: ObservableObject {
 
     // MARK: - Result
 
+    /// ✅ ここが “正”。buildResult() ではなく makeResult()
     func makeResult() -> EditModeResult {
 
         // 1) 何も採用しない（完全に original に戻す）

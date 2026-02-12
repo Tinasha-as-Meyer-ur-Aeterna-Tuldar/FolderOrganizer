@@ -10,8 +10,6 @@ struct SpaceMarkerTextView: View {
     let text: String
     let fontSize: CGFloat
 
-    private let spaceColor = Color.orange.opacity(0.45)
-
     var body: some View {
         Text(attributedString)
             .font(.system(size: fontSize, design: .monospaced))

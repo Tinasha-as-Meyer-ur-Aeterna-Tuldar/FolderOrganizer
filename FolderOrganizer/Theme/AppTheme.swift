@@ -14,6 +14,21 @@ enum AppTheme {
         static let primaryText = Color.primary
         static let secondaryText = Color.secondary
 
+        /// 変更済み・強調表示用
+        static let accent = Color.accentColor
+
+        // MARK: - Selection
+
+        /// List 選択行の背景
+        static let selectionBackground = Color.accentColor.opacity(0.18)
+
+        // MARK: - Diff (既存があればそのまま)
+
+        static let diffInsert = Color.green
+        static let diffDelete = Color.red
+        static let diffReplace = Color.orange
+        static let diffSpace = Color.gray.opacity(0.4)
+
         // MARK: - Issue Colors（v0.2）
 
         /// RenameIssue.warning 用（目立ちすぎない注意色）

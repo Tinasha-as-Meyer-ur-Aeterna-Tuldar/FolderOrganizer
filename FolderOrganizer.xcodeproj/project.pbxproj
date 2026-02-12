@@ -35,10 +35,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5403BFBA2F32D69F00993D1A /* Exceptions for "FolderOrganizer" folder in "FolderOrganizer" target */ = {
+		5451542A2F3D48BD00926ABE /* Exceptions for "FolderOrganizer" folder in "FolderOrganizer" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				App/__ContentView.swift,
+				Views/App/Kari_ContentView.swift,
 			);
 			target = 5488C3332EDDCB750084590A /* FolderOrganizer */;
 		};
@@ -48,7 +49,7 @@
 		5488C3362EDDCB750084590A /* FolderOrganizer */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				5403BFBA2F32D69F00993D1A /* Exceptions for "FolderOrganizer" folder in "FolderOrganizer" target */,
+				5451542A2F3D48BD00926ABE /* Exceptions for "FolderOrganizer" folder in "FolderOrganizer" target */,
 			);
 			path = FolderOrganizer;
 			sourceTree = "<group>";
