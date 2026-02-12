@@ -132,6 +132,10 @@ private struct EditingTextView: NSViewRepresentable {
 
         // 初期値
         textView.string = text
+        
+        // 🔥 ここを return より前に
+        textView.translatesAutoresizingMaskIntoConstraints = true
+        textView.autoresizingMask = [.width, .height]
 
         scrollView.documentView = textView
         return scrollView
