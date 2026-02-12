@@ -36,5 +36,11 @@ enum AppTheme {
 
         /// RenameIssue.error 用（明確な警告色）
         static let issueError = Color.red
+        
+        // editorBackground
+        static let editorBackground = Color(nsColor: .textBackgroundColor)
+
+        // overlayBackground
+        static let overlayBackground = Color(nsColor: .windowBackgroundColor)
     }
 }
