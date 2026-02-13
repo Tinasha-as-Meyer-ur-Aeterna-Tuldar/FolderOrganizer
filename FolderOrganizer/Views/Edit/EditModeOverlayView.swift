@@ -22,7 +22,6 @@ struct EditModeOverlayView: View {
         ZStack {
             Color.black.opacity(0.25)
                 .ignoresSafeArea()
-
             overlayCard
         }
     }
@@ -36,7 +35,10 @@ struct EditModeOverlayView: View {
                 fontSize: 15
             )
             .foregroundStyle(.secondary)
-            .padding(.bottom, 2)
+            
+            Divider()
+                .padding(.vertical, 2)
+
 
             // ◆ Diff（現在の編集状態）
             SpaceMarkerTextView(
@@ -69,12 +71,12 @@ struct EditModeOverlayView: View {
 
             footer
         }
+        .frame(minWidth: 800)
+        .frame(maxWidth: .infinity)
         .padding(16)
-        .frame(maxWidth: 920)
         .background(AppTheme.colors.overlayBackground)
         .cornerRadius(10)
         .shadow(radius: 14)
-        .padding(24)
     }
 
     private var footer: some View {
@@ -86,7 +88,9 @@ struct EditModeOverlayView: View {
             Spacer()
 
             Button("取り消し（元の名前に戻す）") {
-                onCancel()
+                viewModel.resetToOriginal()
+                let result = viewModel.makeResult()
+                onCommit(result)
             }
         }
     }

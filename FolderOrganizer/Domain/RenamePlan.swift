@@ -45,23 +45,22 @@ struct RenamePlan: Identifiable, Hashable, Codable {
 extension RenamePlan {
 
     var originalName: String {
-        originalURL.lastPathComponent
+        item.original
     }
 
-    var isChanged: Bool {
-        originalName != item.finalName
+    var normalizedName: String {
+        item.normalized
     }
 
-    /// 変更がない場合（1行表示用）
-    var isNoChange: Bool {
-        !isChanged
+    var currentFinalName: String {
+        item.finalName
     }
 }
 
 // MARK: - Immutable Update API（List 側で plan を安全に差し替える）
 extension RenamePlan {
 
-    /// 手動編集を採用（source=manual）
+    /// 手動編集を採用
     func updatingFinalName(_ newName: String) -> RenamePlan {
         RenamePlan(
             id: self.id,
@@ -71,7 +70,7 @@ extension RenamePlan {
         )
     }
 
-    /// 正規化のみ採用（editedName を消し、source=auto）
+    /// 正規化へ戻す
     func clearingEditedName() -> RenamePlan {
         RenamePlan(
             id: self.id,
@@ -81,13 +80,20 @@ extension RenamePlan {
         )
     }
 
-    /// 元の名前に完全回帰（normalized も original に戻す）
-    func revertingToOriginal() -> RenamePlan {
-        RenamePlan(
-            id: self.id,
-            originalURL: self.originalURL,
-            targetParentURL: self.targetParentURL,
-            item: self.item.revertingToOriginal()
-        )
-    }
-}
+    /// 完全に元の名前へ戻す（normalizedも無視）
+       func resetToOriginal() -> RenamePlan {
+           RenamePlan(
+               id: self.id,
+               originalURL: self.originalURL,
+               targetParentURL: self.targetParentURL,
+               item: RenameItem(
+                   id: self.item.id,
+                   original: self.item.original,
+                   normalized: self.item.original,
+                   editedName: nil,
+                   source: .manual,
+                   issues: self.item.issues
+               )
+           )
+       }
+   }

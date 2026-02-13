@@ -1,15 +1,16 @@
 // Domain/Rename/RenameItemBuilder.swift
 //
-// URL から RenameItem を生成する Builder
-// - original / normalized をここで確定させる
-// - Domain（RenameItem）は「完成形」だけを受け取る
+// URL から RenameItem を生成する責務
+// - NameNormalizer を使用
+// - Issue 判定
+// - v0.3 最終設計（id 追加対応）
 //
 
 import Foundation
 
 final class RenameItemBuilder {
 
-    // MARK: - Result Model（Browse / Preview 用）
+    // MARK: - Built Result
 
     struct Built: Identifiable, Hashable {
         let id: UUID
@@ -36,11 +37,12 @@ final class RenameItemBuilder {
         let normalizedResult = NameNormalizer.normalize(originalName)
         let normalizedName = normalizedResult.normalized
 
-        // ===== issue 検出（正規化後文字列に対して行う）=====
+        // ===== Issue 判定 =====
         let issues = TextClassifier.detectIssues(from: normalizedName)
 
-        // ===== Domain モデル生成（v0.3 最終形）=====
+        // ===== Domain モデル生成 =====
         let item = RenameItem(
+            id: UUID(),                    // ← 追加（超重要）
             original: originalName,
             normalized: normalizedName,
             editedName: nil,
@@ -48,6 +50,9 @@ final class RenameItemBuilder {
             issues: issues
         )
 
-        return Built(item: item, normalizedName: normalizedName)
+        return Built(
+            item: item,
+            normalizedName: normalizedName
+        )
     }
 }
