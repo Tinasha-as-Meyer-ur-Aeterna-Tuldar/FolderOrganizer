@@ -1,10 +1,7 @@
+// FolderOrganizer/Views/Rename/RenameRowView.swift
 //
-//  Views/Rename/RenameRowView.swift
-//
-//  RenamePlan 1行表示
-//  ・finalName 表示
-//  ・変更がある場合はアクセント表示
-//  ・クリックで編集開始通知
+// Rename 一覧の 1 行表示（表示専用）
+// - 選択 / ダブルクリック / Enter などの入力は List 側で扱う
 //
 
 import SwiftUI
@@ -15,12 +12,21 @@ struct RenameRowView: View {
 
     let plan: RenamePlan
     let isSelected: Bool
-    let onOpenEdit: () -> Void
 
     // MARK: - Body
 
     var body: some View {
-        HStack {
+        HStack(alignment: .top, spacing: 10) {
+
+            Image(systemName: plan.item.original == plan.item.finalName
+                  ? "circle"
+                  : "pencil.circle.fill")
+            .foregroundColor(
+                plan.item.original == plan.item.finalName
+                ? .secondary
+                : Color.blue
+            )
+            .frame(width: 18)
 
             VStack(alignment: .leading, spacing: 4) {
 
@@ -28,6 +34,7 @@ struct RenameRowView: View {
                 Text(plan.item.original)
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
+                    .lineLimit(nil)
 
                 // 🟢 finalName
                 Text(plan.item.finalName)
@@ -37,19 +44,12 @@ struct RenameRowView: View {
                         ? .primary
                         : AppTheme.colors.accent
                     )
+                    .lineLimit(nil)
             }
 
             Spacer()
         }
         .padding(.vertical, 6)
         .contentShape(Rectangle())
-        .onTapGesture {
-            onOpenEdit()
-        }
-        .background(
-            isSelected
-            ? AppTheme.colors.selectionBackground
-            : Color.clear
-        )
     }
 }
